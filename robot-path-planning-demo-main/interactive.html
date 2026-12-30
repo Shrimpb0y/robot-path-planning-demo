@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try it | How a Robot Finds Its Way Home</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <div>
+      <a class="brand" href="index.html">How a Robot Finds Its Way Home</a>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Videos</a>
+      <a href="interactive.html" aria-current="page">Try it</a>
+      <a href="reflection.html">Reflection</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Plan the robot's path</h1>
+    <p class="lead">Choose a level, press "Find the way", then draw your own walls and try again.</p>
+
+    <div class="levels" role="group" aria-label="Level">
+      <button type="button" data-level="junior">Junior school</button>
+      <button type="button" data-level="highschool">High school</button>
+      <button type="button" data-level="undergraduate">Undergraduate</button>
+    </div>
+
+    <section class="demo">
+      <div>
+        <div class="grid" id="grid" role="group" aria-label="Map. Use the arrow keys to move and Enter to draw."></div>
+        <p class="status" id="status" role="status"></p>
+        <ul class="legend">
+          <li><i class="cell wall"></i>Wall</li>
+          <li data-for="undergraduate"><i class="cell mud"></i>Mud, costs 5 to enter</li>
+          <li><i class="cell waiting"></i>Found, waiting</li>
+          <li><i class="cell visited"></i>Examined</li>
+          <li><i class="cell path"></i>Path</li>
+        </ul>
+        <p class="hint" data-for="undergraduate">In each cell: g top left, h top right, f in the centre. The numbers are hidden on small screens.</p>
+      </div>
+
+      <div class="panel">
+        <div class="actions">
+          <button type="button" class="primary" id="run">Find the way</button>
+          <button type="button" id="step">Step</button>
+        </div>
+        <fieldset data-for="highschool undergraduate">
+          <legend>Algorithm</legend>
+          <div id="algorithms"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Draw on the map</legend>
+          <label><input type="radio" name="tool" value="#" checked> Wall</label>
+          <label data-for="undergraduate"><input type="radio" name="tool" value="~"> Mud</label>
+          <label><input type="radio" name="tool" value="."> Erase</label>
+          <label><input type="radio" name="tool" value="start"> Move the robot</label>
+          <label><input type="radio" name="tool" value="goal"> Move home</label>
+        </fieldset>
+        <div class="actions">
+          <button type="button" id="reset">Reset map</button>
+          <button type="button" id="clear">Empty map</button>
+        </div>
+        <div data-for="highschool undergraduate">
+          <h3>Agenda: visited next</h3>
+          <ol class="agenda" id="agenda"></ol>
+          <p class="hint" id="agenda-more"></p>
+        </div>
+      </div>
+    </section>
+
+    <section data-for="highschool undergraduate">
+      <h2>Compare on this map</h2>
+      <p>Predict first: which algorithm examines fewer cells, and which finds the better path? Run each one to fill in the table. Changing the map clears it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Algorithm</th><th>Cells examined</th><th>Moves in path</th><th>Path cost</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="results-empty">No results yet.</p>
+    </section>
+
+    <section data-for="junior">
+      <h2>What is the robot doing?</h2>
+      <p>The robot cannot see the whole room like you can. It checks the squares next to it, then the squares next to those, and keeps going. The marked area spreads out like ripples in a pond.</p>
+      <p>When the ripples reach home, the robot follows its steps back and lights up the way. No other way is shorter.</p>
+      <h3>Challenges</h3>
+      <ul>
+        <li>Add one wall that makes the robot's trip longer.</li>
+        <li>Can you trap the robot so it cannot get home at all? How many walls do you need?</li>
+      </ul>
+    </section>
+
+    <section data-for="highschool">
+      <h2>Stack or queue?</h2>
+      <p>Both methods keep a waiting list of cells they have found but not examined, called the <em>agenda</em>. The only difference is which cell comes out first.</p>
+      <ul>
+        <li><strong>BFS uses a queue.</strong> The oldest cell comes out first, so the search spreads evenly. It finds the path with the fewest moves.</li>
+        <li><strong>DFS uses a stack.</strong> The newest cell comes out first, so the search follows one direction until it gets stuck, then goes back. It can reach the goal quickly, but the path may be long.</li>
+      </ul>
+      <h3>Challenge</h3>
+      <p>Our robot tries up, right, down, then left. Use that order to predict the first five cells DFS will examine. Check with the Step button.</p>
+    </section>
+
+    <section data-for="undergraduate">
+      <h2>Why A* finds the cheapest path</h2>
+      <p>A* always examines the waiting cell with the smallest <em>f(n) = g(n) + h(n)</em>. Here <em>g(n)</em> is the cost paid so far and <em>h(n)</em> is the Manhattan distance to the goal: |Δrow| + |Δcolumn|.</p>
+      <p>The robot moves in four directions and every move costs at least 1, so the Manhattan distance never overestimates the remaining cost. It is <strong>admissible</strong>, and A* is therefore optimal here. If diagonal moves of cost 1 were allowed, it could overestimate and the guarantee would be lost.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Algorithm</th><th>Orders agenda by</th><th>Optimal path?</th></tr></thead>
+          <tbody>
+            <tr><td>DFS</td><td>Last in, first out</td><td>No</td></tr>
+            <tr><td>BFS</td><td>First in, first out</td><td>Yes, if all arcs cost the same</td></tr>
+            <tr><td>Best-first</td><td>h(n)</td><td>No</td></tr>
+            <tr><td>A*</td><td>f(n) = g(n) + h(n)</td><td>Yes, if h is admissible</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Challenges</h3>
+      <ul>
+        <li>On the starting map, BFS finds a path with fewer moves than A*, but it costs more. Why?</li>
+        <li>Erase the mud. Which algorithms now find an optimal path?</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027, Universiti Putra Malaysia</footer>
+  <script src="search.js"></script>
+  <script src="maps.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

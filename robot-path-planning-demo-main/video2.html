@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From map to smooth path | How a Robot Finds Its Way Home</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <div>
+      <a class="brand" href="index.html">How a Robot Finds Its Way Home</a>
+      <a href="index.html">Home</a>
+      <a href="gallery.html" aria-current="page">Videos</a>
+      <a href="interactive.html">Try it</a>
+      <a href="reflection.html">Reflection</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>From map to smooth path</h1>
+    <p class="audience">Video 2 of 3. High school and pre-university</p>
+
+    <!-- Put the file at assets/video2.mp4 (H.264). The message below disappears by itself.
+         Burn subtitles into the video: separate subtitle files do not load offline. -->
+    <div class="player">
+      <video id="video" src="assets/video2.mp4" controls preload="metadata" playsinline></video>
+      <p class="missing" id="missing" hidden>Video not available yet.<br>Expected file: assets/video2.mp4</p>
+    </div>
+
+    <section>
+      <h2>In this video</h2>
+      <p>This video follows the whole process in four steps: turn the map into a graph, search it, smooth the path, then drive.</p>
+      <ul>
+        <li>A graph has nodes and arcs, and every arc has a cost. In the example, one route costs 2 + 2 + 2 = 6 and the other 3 + 3 + 2 = 8, so the first is better.</li>
+        <li>DFS uses a stack and goes deep first, so it may return a long path. BFS uses a queue and finds the path with the fewest steps.</li>
+        <li>A* adds the cost already paid to a guess of the cost left: <em>f(n) = g(n) + h(n)</em>. It finds the best path as long as the guess is never too high.</li>
+        <li>Linear interpolation joins two points with a straight line. Quadratic interpolation fits a smooth curve through three points.</li>
+      </ul>
+      <p><a class="button primary" href="interactive.html#highschool">Run BFS and DFS on the same map and compare them</a></p>
+    </section>
+
+    <div class="pager">
+      <a href="video1.html">Previous: How robots find their way</a>
+      <a href="video3.html">Next: Configuration space, A* and RRT</a>
+    </div>
+  </main>
+
+  <footer>CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027, Universiti Putra Malaysia</footer>
+  <script>
+    (function () {
+      var video = document.getElementById('video');
+      var missing = document.getElementById('missing');
+      var file = 'assets/video2.mp4';
+      var reasons = {
+        1: 'Playback was cancelled by the browser.',
+        2: 'The video could not be downloaded. Check that ' + file + ' is next to this page.',
+        3: 'The browser could not decode the video. Re-export it as an H.264 MP4 at 1080p or lower.',
+        4: 'The file is missing or this browser cannot play it. Check that ' + file + ' exists next to this page and is an H.264 MP4 at 1080p or lower.'
+      };
+      // VS Code's built-in preview (Simple Browser, Live Preview, integrated browser) cannot play media yet.
+      var inVsCode = /Electron\//.test(navigator.userAgent) || /Code\/\d/.test(navigator.userAgent);
+      function showMissing(text) {
+        if (text) missing.innerHTML = 'Video not available yet.<br>' + text;
+        missing.hidden = false;
+      }
+      function checkFile() {
+        var url = video.currentSrc || video.src;
+        if (!window.fetch || !/^https?:/i.test(url)) return;
+        fetch(url, { method: 'HEAD' }).then(function (r) {
+          if (r.status === 404) showMissing(reasons[4]);
+        }, function () {});
+      }
+      function fail() {
+        if (inVsCode) {
+          showMissing('VS Code\'s built-in preview cannot play videos yet (microsoft/vscode#289795).<br>Start Live Server, then open http://127.0.0.1:5500/video2.html in Chrome or Edge.');
+          checkFile();
+          return;
+        }
+        showMissing(reasons[video.error && video.error.code] || 'Expected file: ' + file);
+      }
+      video.addEventListener('error', fail);
+      if (video.error) fail();
+    })();
+  </script>
+</body>
+</html>
