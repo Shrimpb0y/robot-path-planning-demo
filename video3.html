@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration space, A* and RRT | How a Robot Finds Its Way Home</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <div>
+      <a class="brand" href="index.html">How a Robot Finds Its Way Home</a>
+      <a href="index.html">Home</a>
+      <a href="gallery.html" aria-current="page">Videos</a>
+      <a href="interactive.html">Try it</a>
+      <a href="reflection.html">Reflection</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Configuration space, A* and RRT</h1>
+    <p class="audience">Video 3 of 3. International undergraduates and professionals</p>
+
+    <!-- Put the file at assets/video3.mp4 (H.264). The message below disappears by itself.
+         Burn subtitles into the video: separate subtitle files do not load offline. -->
+    <div class="player">
+      <video id="video" src="assets/video3.mp4" controls preload="metadata"></video>
+      <p class="missing" id="missing" hidden>Video not available yet.<br>Expected file: assets/video3.mp4</p>
+    </div>
+
+    <section>
+      <h2>In this video</h2>
+      <p>A formal look at the planning problem, from configuration space to graph search and sampling-based planners, and how they fit into a real navigation system.</p>
+      <ul>
+        <li>In <em>configuration space</em> the robot becomes a single point, and obstacles grow by the robot's footprint.</li>
+        <li>Dijkstra's algorithm expands nodes in order of <em>g(n)</em>. It is optimal but searches in every direction.</li>
+        <li>A* expands the node with the smallest <em>f(n) = g(n) + h(n)</em>. With an admissible heuristic it is still optimal and usually explores fewer nodes.</li>
+        <li>Grids grow too large as joints are added. RRT samples random configurations instead, and is <em>probabilistically complete</em>.</li>
+        <li>A real robot repeats a loop: sense, localize, plan, move.</li>
+      </ul>
+      <p class="hint">The video uses a grid with diagonal moves and the octile distance. Our demo moves in four directions, so it uses the Manhattan distance.</p>
+      <p><a class="button primary" href="interactive.html#undergraduate">Step through A* and read g, h and f in every cell</a></p>
+    </section>
+
+    <div class="pager">
+      <a href="video2.html">Previous: From map to smooth path</a>
+      <a href="gallery.html">All videos</a>
+    </div>
+  </main>
+
+  <footer>CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027, Universiti Putra Malaysia</footer>
+  <script>
+    (function () {
+      var video = document.getElementById('video');
+      function showMissing() { document.getElementById('missing').hidden = false; }
+      video.addEventListener('error', showMissing);
+      if (video.error) showMissing();
+    })();
+  </script>
+</body>
+</html>

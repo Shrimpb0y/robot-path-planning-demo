@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | How a Robot Finds Its Way Home</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <div>
+      <a class="brand" href="index.html">How a Robot Finds Its Way Home</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="gallery.html">Videos</a>
+      <a href="interactive.html">Try it</a>
+      <a href="reflection.html">Reflection</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>How a robot finds its way home</h1>
+        <p class="lead">A robot knows where it is and where home is. Walls are in the way. How does it choose a route? We explain path planning three times, each time in more depth.</p>
+        <p><a class="button primary" href="interactive.html">Plan a path yourself</a> <a class="button" href="gallery.html">Watch the videos</a></p>
+      </div>
+      <svg viewBox="0 0 600 400" role="img" aria-label="Floor plan with walls. A dotted line shows the shortest path from the robot to its home.">
+      <defs><pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse"><circle class="tile-dot" cx="20" cy="20" r="9"/></pattern></defs>
+      <rect width="600" height="400" fill="url(#tiles)"/>
+      <g class="map-wall"><path d="M200 40h40v40h-40z"/><path d="M200 80h40v40h-40z"/><path d="M360 80h40v40h-40z"/><path d="M400 80h40v40h-40z"/><path d="M440 80h40v40h-40z"/><path d="M200 120h40v40h-40z"/><path d="M440 120h40v40h-40z"/><path d="M80 160h40v40h-40z"/><path d="M120 160h40v40h-40z"/><path d="M160 160h40v40h-40z"/><path d="M200 160h40v40h-40z"/><path d="M440 160h40v40h-40z"/><path d="M440 200h40v40h-40z"/><path d="M200 240h40v40h-40z"/><path d="M240 240h40v40h-40z"/><path d="M280 240h40v40h-40z"/><path d="M440 240h40v40h-40z"/><path d="M280 280h40v40h-40z"/><path d="M280 320h40v40h-40z"/></g>
+      <polyline points="60,60 60,100 60,140 60,180 60,220 100,220 140,220 180,220 220,220 260,220 300,220 340,220 380,220 420,220 420,260 420,300 460,300 500,300 540,300" class="map-path"/>
+      <image href="assets/images/robot.svg" x="38" y="38" width="44" height="44"/>
+      <circle class="home-dot" cx="540" cy="300" r="19"/>
+      <image class="home" href="assets/images/home.svg" x="518" y="278" width="44" height="44"/>
+    </svg>
+    </section>
+
+    <section>
+      <h2>What is path planning?</h2>
+      <p>Path planning means finding a route from a start to a goal without hitting anything. A robot needs two things to do it: a <strong>map</strong> and a <strong>search algorithm</strong>.</p>
+      <p>The map becomes a graph. Each place the robot can be is a <em>node</em>, and each move between two places is an <em>arc</em> with a <em>cost</em>, such as distance, time or energy. The best path is the one with the lowest total cost.</p>
+      <p>Search algorithms differ in one decision: which node to look at next. That decision affects how much work the robot does and whether the path it finds is the best one.</p>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>Objectives</h2>
+        <ul>
+          <li>Explain path planning to three audiences, starting from intuition and ending with the formal method.</li>
+          <li>Show how DFS, BFS, best-first search and A* explore the same map differently.</li>
+          <li>Let visitors test the ideas on a map they draw themselves.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Team</h2>
+        <p><span class="todo">[Group name]</span></p>
+        <ul>
+          <li>Wei Sibang</li>
+          <li>Gaosu</li>
+          <li>Zhao Fangxuan</li>
+          <li>Wang Tao</li>
+          <li>Wang Guan Xiong</li>
+        </ul>
+        <p>Course: CSC4702/CCS4702 Robotic System Development<br>Lecturer: Ts. Dr. Nazleen Syahira</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027, Universiti Putra Malaysia</footer>
+</body>
+</html>
